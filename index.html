@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico Estratégico | ARKA IAG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a1628;
+            --card-bg: #0d1f3c;
+            --card-border: #1a3a5c;
+            --primary-gold: #D4A017;
+            --secondary-cyan: #00BCD4;
+            --text-main: #f1f5f9;
+            --text-sec: #94a3b8;
+            --error: #ef4444;
+            --success: #10b981;
+            --glass: rgba(13, 31, 60, 0.9);
+            --gold-glow: 0 0 15px rgba(212, 160, 23, 0.4);
+            --cyan-glow: 0 0 15px rgba(0, 188, 212, 0.4);
+            --multi-glow: 0 0 20px rgba(212, 160, 23, 0.3), 0 0 30px rgba(0, 188, 212, 0.3), 0 0 40px rgba(168, 85, 247, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            font-size: 18px;
+            /* Everything larger */
+        }
+
+        /* Tech Background Effects */
+        .tech-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .circuit-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--secondary-cyan), transparent);
+            height: 1px;
+            opacity: 0.1;
+            animation: moveLine 10s infinite linear;
+        }
+
+        @keyframes moveLine {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--secondary-cyan);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-100px) translateX(50px);
+            }
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 850px;
+            /* Slightly wider for larger text */
+            padding: 2.5rem 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Logo & Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo-container {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 160px;
+            /* Much larger */
+            width: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .logo-fallback {
+            color: var(--primary-gold);
+            font-weight: 800;
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            /* Further enlarged */
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            color: white;
+            line-height: 1.2;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Brand Impact V2.3 */
+        .brand-container {
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .brand-name {
+            font-size: 64px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            background: linear-gradient(90deg, #D4A017, #00BCD4, #D4A017);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 4s linear infinite;
+            line-height: 1;
+            margin-bottom: 0.2rem;
+            filter: drop-shadow(0 0 10px rgba(212, 160, 23, 0.3));
+        }
+
+        .brand-subtitle {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        @keyframes gradientFlow {
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        /* High Impact Contact Fields V2.4 & V2.5 */
+        .highlight-contact {
+            border: 2px solid var(--secondary-cyan) !important;
+            box-shadow: 0 0 20px rgba(0, 188, 212, 0.4) !important;
+            animation: pulseCyan 2s infinite ease-in-out;
+            font-size: 20px !important;
+            /* Larger text */
+            padding: 18px 20px !important;
+            /* More space */
+            margin-bottom: 32px !important;
+            /* Extra vertical space */
+            background-color: #112a4f !important;
+            /* Slightly lighter bg for contrast */
+        }
+
+        @keyframes pulseCyan {
+
+            0%,
+            100% {
+                box-shadow: 0 0 15px rgba(0, 188, 212, 0.4);
+                border-color: var(--secondary-cyan);
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(0, 188, 212, 0.6);
+                border-color: #fff;
+            }
+        }
+
+        .header p {
+            color: var(--text-sec);
+            font-size: 20px;
+            /* Subtitle larger */
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.4;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(212, 160, 23, 0.1);
+            color: var(--primary-gold);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            /* Larger badge text */
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(212, 160, 23, 0.2);
+            margin-bottom: 1rem;
+        }
+
+        /* Progress Bar & Steps */
+        .progress-section {
+            margin-bottom: 3.5rem;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 16px;
+            /* Larger progress text */
+            color: var(--primary-gold);
+            font-weight: 700;
+        }
+
+        .progress-bar-container {
+            height: 8px;
+            /* Taller progress bar */
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(90deg, var(--primary-gold), var(--secondary-cyan));
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px var(--primary-gold);
+        }
+
+        .steps-indicators {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .steps-indicators::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 0;
+            transform: translateY(-50%);
+        }
+
+        .step-dot {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-color);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-sec);
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+        }
+
+        .step-dot.active {
+            border-color: var(--primary-gold);
+            color: var(--primary-gold);
+            box-shadow: 0 0 15px rgba(212, 160, 23, 0.4);
+            transform: scale(1.1);
+        }
+
+        .step-dot.completed {
+            background: var(--primary-gold);
+            border-color: var(--primary-gold);
+            color: white;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 40px;
+            /* Increased padding */
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+        }
+
+        .form-step {
+            display: none;
+            animation: stepAnimation 0.5s ease-out;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes stepAnimation {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step-heading {
+            margin-bottom: 2.5rem;
+        }
+
+        .step-heading h2 {
+            font-size: 24px;
+            color: var(--primary-gold);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .step-heading p {
+            font-size: 17px;
+            color: var(--text-sec);
+        }
+
+        /* Controls */
+        .form-group {
+            margin-bottom: 24px;
+            /* Increased margin */
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        label {
+            display: block;
+            font-size: 17px;
+            /* Increased label size */
+            font-weight: 600;
+            color: var(--text-main);
+            /* Brighter label color */
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            background-color: #0d1f3c !important;
+            /* Force background */
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 14px 16px !important;
+            color: #f1f5f9 !important;
+            /* Force color */
+            font-size: 16px !important;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        /* Critical Dropdown Fixes */
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4A017' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        select option {
+            background-color: #0d1f3c !important;
+            color: #f1f5f9 !important;
+            font-size: 16px !important;
+            padding: 12px !important;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary-gold);
+            background-color: #112a4f !important;
+            box-shadow: var(--multi-glow);
+            transform: translateY(-4px);
+            /* Subtle floating on focus */
+        }
+
+        /* Floating interaction for groups */
+        .form-group:hover label {
+            color: var(--primary-gold);
+        }
+
+        /* Validation Colors */
+        .form-group.invalid input,
+        .form-group.invalid select,
+        .form-group.invalid textarea {
+            border-color: var(--error) !important;
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+        }
+
+        .error-hint {
+            color: var(--error);
+            font-size: 14px;
+            margin-top: 0.5rem;
+            display: none;
+            font-weight: 500;
+        }
+
+        .form-group.invalid .error-hint {
+            display: block;
+        }
+
+        /* Multiselect Checkboxes */
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .chk-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chk-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary-gold);
+            transform: translateY(-6px);
+            /* Floating effect */
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), var(--multi-glow);
+        }
+
+        .chk-item input {
+            accent-color: var(--primary-gold);
+            width: 20px;
+            height: 20px;
+        }
+
+        .chk-item span {
+            font-size: 16px !important;
+            color: #f1f5f9 !important;
+            font-weight: 500;
+        }
+
+        /* Actions */
+        .form-actions {
+            margin-top: auto;
+            padding-top: 32px;
+            display: flex;
+            justify-content: center !important;
+            /* Force center */
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        button {
+            padding: 14px 28px !important;
+            /* Larger buttons */
+            border-radius: 12px;
+            font-weight: 700 !important;
+            font-size: 17px !important;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-prev {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-sec);
+            display: none;
+            /* Changed from default visible */
+            min-width: 250px;
+            /* Matching next button for symmetry */
+        }
+
+        .btn-prev:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: white;
+            transform: translateX(-5px);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--primary-gold), #eab308);
+            border: none;
+            color: #000;
+            min-width: 250px;
+            /* Consistent width */
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(212, 160, 23, 0.3);
+        }
+
+        .btn-next:hover {
+            background: linear-gradient(135deg, #e5af1d, #d4a017);
+            box-shadow: 0 10px 25px rgba(212, 160, 23, 0.5), var(--gold-glow);
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        /* Success/Loading Views */
+        #loading-view,
+        #success-view {
+            display: none;
+            text-align: center;
+            padding: 3rem 0;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(212, 160, 23, 0.1);
+            border-top: 5px solid var(--primary-gold);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            animation: spin 1s linear infinite;
+            filter: drop-shadow(var(--gold-glow));
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: var(--success);
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.4));
+        }
+
+        .diag-id-box {
+            background: rgba(0, 188, 212, 0.1);
+            border: 1px dashed var(--secondary-cyan);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            color: var(--secondary-cyan);
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border-radius: 12px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 4rem;
+            padding: 3rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+            color: var(--text-sec);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .footer img {
+            height: 50px;
+            /* Slightly larger */
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .footer p {
+            font-size: 14px;
+            margin-bottom: 0.6rem;
+            line-height: 1.6;
+        }
+
+        .footer a {
+            color: var(--primary-gold);
+            text-decoration: none;
+            transition: 0.2s;
+            font-weight: 600;
+        }
+
+        .footer a:hover {
+            color: var(--secondary-cyan);
+            text-decoration: underline;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            .form-card {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .header p {
+                font-size: 18px;
+            }
+
+            .logo-img {
+                height: 120px;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .btn-next {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tech-bg" id="techBg"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <img src="https://i.postimg.cc/Px9Yt83G/LOGO-ARKA-IAG-AUTOMATIZACION-INTELIGENTE-(1).png" alt="ARKA IAG"
+                    class="logo-img" onerror="this.outerHTML='<div class=\'logo-fallback\'>⚙️ ARKA IAG</div>'">
+            </div>
+
+            <div class="brand-container">
+                <span class="brand-name">ARKA IAG</span>
+                <span class="brand-subtitle">Automatizaciones Inteligentes</span>
+            </div>
+
+            <div class="badge">Diagnóstico Inicial Gratuito</div>
+
+            <h1>Diagnóstico Estratégico de Automatización</h1>
+            <p>Identifica las oportunidades de automatización de tu empresa en menos de 8 minutos</p>
+        </header>
+
+        <section class="progress-section">
+            <div class="progress-labels">
+                <span id="stepLabel">PASO 1 DE 6</span>
+                <span id="percentLabel">16% COMPLETADO</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <div class="steps-indicators">
+                <div class="step-dot active" data-step="1">1</div>
+                <div class="step-dot" data-step="2">2</div>
+                <div class="step-dot" data-step="3">3</div>
+                <div class="step-dot" data-step="4">4</div>
+                <div class="step-dot" data-step="5">5</div>
+                <div class="step-dot" data-step="6">6</div>
+            </div>
+        </section>
+
+        <main class="form-card" id="formWrapper">
+            <form id="arkaForm" onsubmit="return false">
+                <!-- Step 1: Contexto -->
+                <div class="form-step active" data-step="1">
+                    <div class="step-heading">
+                        <h2>01. Contexto del Negocio</h2>
+                        <p>Iniciemos con lo básico sobre tu empresa.</p>
+                    </div>
+
+                    <div class="form-group" id="inviteGroup">
+                        <label for="invite_code">Código de Acceso Exclusivo *</label>
+                        <input type="text" id="invite_code" name="invite_code" placeholder="ARKA-XXXXXX">
+                        <span class="error-hint">El código de acceso es indispensable.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company_name">Nombre de tu empresa *</label>
+                        <input type="text" id="company_name" name="company_name" required>
+                        <span class="error-hint">Por favor ingresa el nombre de la empresa.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">✉️ Email de contacto *</label>
+                        <input type="email" id="email" name="email" placeholder="tucorreo@empresa.com"
+                            class="highlight-contact" required>
+                        <span class="error-hint">Un correo válido es necesario para enviarte el diagnóstico.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatsapp">📱 WhatsApp (con indicativo)</label>
+                        <input type="tel" id="whatsapp" name="whatsapp" placeholder="+00 000 000 0000"
+                            class="highlight-contact">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sector">Sector principal *</label>
+                        <select id="sector" name="sector" required style="background-color: #0d1f3c; color: #f1f5f9;">
+                            <option value="">Seleccionar...</option>
+                            <option value="SALUD">Salud (IPS, clínica, consultorio)</option>
+                            <option value="JURÍDICO">Jurídico</option>
+                            <option value="EDUCACIÓN">Educación</option>
+                            <option value="HOTELERO">Hotelero / Turismo</option>
+                            <option value="INMOBILIARIO">Inmobiliario</option>
+                            <option value="RESTAURANTE">Restaurante / Gastronomía</option>
+                            <option value="COMERCIO">Comercio / E-commerce</option>
+                            <option value="SERVICIOS PROFESIONALES">Servicios profesionales</option>
+                            <option value="TECNOLOGÍA">Tecnología</option>
+                            <option value="MANUFACTURA">Manufactura</option>
+                            <option value="OTRO">Otro</option>
+                        </select>
+                        <span class="error-hint">Selecciona el sector de tu negocio.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="respondent_area">Área desde la cual respondes *</label>
+                        <select id="respondent_area" name="respondent_area" required
+                            style="background-color: #0d1f3c; color: #f1f5f9;">
+                            <option value="">Seleccionar...</option>
+                            <option value="Dirección / Gerencia">Dirección / Gerencia</option>
+                            <option value="Comercial / Atención al usuario">Comercial / Atención al usuario</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Operaciones">Operaciones</option>
+                            <option value="Administrativa">Administrativa</option>
+                            <option value="Contable / Financiera">Contable / Financiera</option>
+                            <option value="Jurídica">Jurídica</option>
+                            <option value="Talento humano">Talento humano</option>
+                            <option value="Tecnología / Sistemas">Tecnología / Sistemas</option>
+                            <option value="Otra">Otra</option>
+                        </select>
+                        <span class="error-hint">Indícanos tu área de trabajo.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="employees">Número aproximado de colaboradores *</label>
+                        <select id="employees" name="employees" required
+                            style="background-color: #0d1f3c; color: #f1f5f9;">
+                            <option value="">Seleccionar...</option>
+                            <option value="1–5">1–5 colaboradores</option>
+                            <option value="6–20">6–20 colaboradores</option>
+                            <option value="21–50">21–50 colaboradores</option>
+                            <option value="51–100">51–100 colaboradores</option>
+                            <option value="Más de 100">Más de 100 colaboradores</option>
+                        </select>
+                        <span class="error-hint">Este dato ayuda a dimensionar el diagnóstico.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sistemas o herramientas que utilizas actualmente</label>
+                        <div class="checkbox-group">
+                            <label class="chk-item"><input type="checkbox" name="tools"
+                                    value="Excel / Google Sheets"><span>Excel / Sheets</span></label>
+                            <label class="chk-item"><input type="checkbox" name="tools"
+                                    value="Software contable"><span>Software contable</span></label>
+                            <label class="chk-item"><input type="checkbox" name="tools"
+                                    value="Software sectorial"><span>Software sectorial</span></label>
+                            <label class="chk-item"><input type="checkbox" name="tools" value="CRM"><span>CRM
+                                    (Ventas)</span></label>
+                            <label class="chk-item"><input type="checkbox" name="tools" value="ERP"><span>ERP
+                                    (Gestión)</span></label>
+                            <label class="chk-item"><input type="checkbox" name="tools"
+                                    value="Automatizaciones"><span>Automatizaciones</span></label>
+                            <label class="chk-item"><input type="checkbox" name="tools"
+                                    value="Ninguno relevante"><span>Ninguno relevante</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Gestión de Clientes -->
+                <div class="form-step" data-step="2">
+                    <div class="step-heading">
+                        <h2>02. Gestión de Clientes / Usuarios</h2>
+                        <p>Analicemos cómo llegan y cómo tratas a tus clientes.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer_acquisition">¿Cómo llegan nuevos clientes o usuarios?</label>
+                        <select id="customer_acquisition" name="customer_acquisition"
+                            style="background-color: #0d1f3c; color: #f1f5f9;">
+                            <option value="">Seleccionar...</option>
+                            <option value="Referidos">Referidos (Boca a boca)</option>
+                            <option value="Redes sociales">Redes sociales</option>
+                            <option value="Publicidad paga">Publicidad paga (Ads)</option>
+                            <option value="Contratos / convenios">Contratos / convenios</option>
+                            <option value="Fuerza comercial">Fuerza comercial</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer_tracking">¿Cómo realizan seguimiento a clientes?</label>
+                        <select id="customer_tracking" name="customer_tracking"
+                            style="background-color: #0d1f3c; color: #f1f5f9;">
+                            <option value="">Seleccionar...</option>
+                            <option value="Manual (agenda / WhatsApp)">Manual (agenda / WhatsApp)</option>
+                            <option value="Excel">Hojas de Excel / Sheets</option>
+                            <option value="Software especializado">Software especializado / CRM</option>
+                            <option value="No existe seguimiento estructurado">No existe seguimiento estructurado
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service_documented">¿El proceso de atención está documentado?</label>
+                        <select id="service_documented" name="service_documented"
+                            style="background-color: #0d1f3c; color: #f1f5f9;">
+                            <option value="">Seleccionar...</option>
+                            <option value="Sí">Sí, totalmente</option>
+                            <option value="Parcialmente">Parcialmente / Alguna áreas</option>
+                            <option value="No">No existe documentación</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer_difficulty">Principal dificultad en gestión de clientes *</label>
+                        <textarea id="customer_difficulty" name="customer_difficulty" rows="3" maxlength="1000"
+                            required></textarea>
+                        <div style="text-align: right; color: var(--text-sec); font-size: 0.8rem; margin-top: 0.4rem;"
+                            id="char_customer_difficulty">0/1000</div>
+                        <span class="error-hint">Por favor detalla este punto, es vital para el análisis.</span>
+                    </div>
+                </div>
+
+                <!-- Step 3: Administración -->
+                <div class="form-step" data-step="3">
+                    <div class="step-heading">
+                        <h2>03. Administración y Finanzas</h2>
+                        <p>Evaluemos la carga administrativa de tu oficina.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="billing_management">¿Cómo gestionan facturación y pagos?</label>
+                        <select id="billing_management" name="billing_management"
+                            style="background-color: #0d1f3c; color: #f1f5f9;">
+                            <option value="">Seleccionar...</option>
+                            <option value="Manual">Totalmente manual</option>
+                            <option value="Software contable">Software contable dedicado</option>
+                            <option value="ERP">Sistema ERP integrado</option>
+                            <option value="Mixto">Modelo mixto</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="admin_repetitive_tasks">¿Tareas administrativas repetitivas que consumen mucho
+                            tiempo?</label>
+                        <select id="admin_repetitive_tasks" name="admin_repetitive_tasks"
+                            style="background-color: #0d1f3c; color: #f1f5f9;">
+                            <option value="">Seleccionar...</option>
+                            <option value="Muchas">Muchas (Capa crítica)</option>
+                            <option value="Algunas">Algunas (Capa media)</option>
+                            <option value="Pocas">Pocas (Capa baja)</option>
+                            <option value="Ninguna">Ninguna relevancia</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="admin_difficulty">Principal dificultad administrativa *</label>
+                        <textarea id="admin_difficulty" name="admin_difficulty" rows="3" maxlength="1000"
+                            required></textarea>
+                        <div style="text-align: right; color: var(--text-sec); font-size: 0.8rem; margin-top: 0.4rem;"
+                            id="char_admin_difficulty">0/1000</div>
+                        <span class="error-hint">Describe el problema administrativo principal.</span>
+                    </div>
+                </div>
+
+                <!-- Step 4: Operación -->
+                <div class="form-step" data-step="4">
+                    <div class="step-heading">
+                        <h2>04. Operación</h2>
+                        <p>¿Qué tan fluido es el trabajo diario en la empresa?</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operational_repetitive_tasks">¿Tareas operativas altamente repetitivas?</label>
+                        <select id="operational_repetitive_tasks" name="operational_repetitive_tasks"
+                            style="background-color: #0d1f3c; color: #f1f5f9;">
+                            <option value="">Seleccionar...</option>
+                            <option value="Muchas">Muchas (Fuga constante de tiempo)</option>
+                            <option value="Algunas">Algunas tareas específicas</option>
+                            <option value="Pocas">Casi nada</option>
+                            <option value="Ninguna">Operación optimizada</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operational_documented">¿El proceso operativo principal está documentado?</label>
+                        <select id="operational_documented" name="operational_documented"
+                            style="background-color: #0d1f3c; color: #f1f5f9;">
+                            <option value="">Seleccionar...</option>
+                            <option value="Sí">Sí, protocolos claros</option>
+                            <option value="Parcialmente">Documentación incompleta</option>
+                            <option value="No">No hay manuales ni procesos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operational_bottleneck">Principal cuello de botella operativo *</label>
+                        <textarea id="operational_bottleneck" name="operational_bottleneck" rows="3" maxlength="1000"
+                            required></textarea>
+                        <div style="text-align: right; color: var(--text-sec); font-size: 0.8rem; margin-top: 0.4rem;"
+                            id="char_operational_bottleneck">0/1000</div>
+                        <span class="error-hint">Indícanos dónde se detiene el flujo de trabajo.</span>
+                    </div>
+                </div>
+
+                <!-- Step 5: Prioridad -->
+                <div class="form-step" data-step="5">
+                    <div class="step-heading">
+                        <h2>05. Prioridad Estratégica</h2>
+                        <p>Define tus metas y tu apertura al cambio técnico.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="strategic_goal_6m">Objetivo principal en los próximos 6 meses *</label>
+                        <textarea id="strategic_goal_6m" name="strategic_goal_6m" rows="3" maxlength="1000"
+                            required></textarea>
+                        <div style="text-align: right; color: var(--text-sec); font-size: 0.8rem; margin-top: 0.4rem;"
+                            id="char_strategic_goal_6m">0/1000</div>
+                        <span class="error-hint">Queremos saber qué esperas lograr.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="urgency_level">Nivel de urgencia para optimizar procesos *</label>
+                        <select id="urgency_level" name="urgency_level" required
+                            style="background-color: #0d1f3c; color: #f1f5f9;">
+                            <option value="">Seleccionar...</option>
+                            <option value="Bajo">Bajo (Podemos esperar)</option>
+                            <option value="Medio">Medio (Es necesario este año)</option>
+                            <option value="Alto">Alto (Importante para crecer)</option>
+                            <option value="Crítico">Crítico (Urgente para sobrevivir/escalar)</option>
+                        </select>
+                        <span class="error-hint">Indica qué tan pronto necesitas cambios.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="willing_to_automate">¿Dispuesto a implementar automatización en el corto plazo?
+                            *</label>
+                        <select id="willing_to_automate" name="willing_to_automate" required
+                            style="background-color: #0d1f3c; color: #f1f5f9;">
+                            <option value="">Seleccionar...</option>
+                            <option value="Sí">Sí, estamos listos</option>
+                            <option value="Depende del análisis">Depende del análisis y ROI</option>
+                            <option value="No">No por el momento</option>
+                        </select>
+                        <span class="error-hint">Confirma tu disposición al cambio.</span>
+                    </div>
+                </div>
+
+                <!-- Step 6: Dinámico -->
+                <div class="form-step" data-step="6">
+                    <div class="step-heading">
+                        <h2>06. Preguntas Sectoriales</h2>
+                        <p id="sectorDesc">Personalizado para tu industria.</p>
+                    </div>
+                    <div id="sectorContainer">
+                        <!-- Dynamic content here -->
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-prev" id="btnPrev">Anterior</button>
+                    <button type="button" class="btn-next" id="btnNext">Siguiente</button>
+                </div>
+            </form>
+
+            <div id="loading-view">
+                <div class="spinner"></div>
+                <h3>Procesando tu diagnóstico...</h3>
+                <p style="color: var(--text-sec); font-size: 1.1rem;">Nuestra IA está modelando tu arquitectura de
+                    automatización.</p>
+            </div>
+
+            <div id="success-view">
+                <div class="success-icon">✅</div>
+                <h2 style="font-size: 28px; margin-bottom: 1rem;">¡Tu diagnóstico está en proceso! 🚀</h2>
+                <p style="font-size: 18px; opacity: 0.9;">Hemos asignado un identificador único a tu solicitud:</p>
+                <div class="diag-id-box" id="diagResultID">DIAG-XXXXXX</div>
+                <p style="margin-bottom: 2.5rem; font-size: 17px;">En breve nuestro equipo te enviará el informe
+                    estratégico detallado al correo registrado.</p>
+
+                <div
+                    style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 20px; text-align: left; border: 1px solid rgba(212,160,23,0.3);">
+                    <h4
+                        style="color: var(--primary-gold); margin-bottom: 1rem; font-size: 18px; text-transform: uppercase;">
+                        Central de Atención ARKA IAG:</h4>
+                    <p style="font-size: 17px; margin-bottom: 0.75rem;">📱 WhatsApp Empresa: <a
+                            href="https://wa.me/573226184204" target="_blank">322 618 4204</a></p>
+                    <p style="font-size: 17px;">✉️ Soporte Técnico: <a
+                            href="mailto:arizacantilloneideriag@gmail.com">arizacantilloneideriag@gmail.com</a></p>
+                </div>
+            </div>
+
+            <div id="submitError"
+                style="color: var(--error); font-size: 16px; margin-top: 1.5rem; text-align: center; display: none; font-weight: 600; background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: 10px;">
+            </div>
+        </main>
+
+        <footer class="footer">
+            <img src="https://i.postimg.cc/Px9Yt83G/LOGO-ARKA-IAG-AUTOMATIZACION-INTELIGENTE-(1).png" alt="ARKA IAG">
+            <p><strong>Automatizaciones Inteligentes de ALTO IMPACTO</strong></p>
+            <p>📍 Montería - Córdoba - Colombia</p>
+            <p>📱 WhatsApp: <a href="https://wa.me/573226184204" target="_blank">322 618 4204</a></p>
+            <p>✉️ <a href="mailto:arizacantilloneideriag@gmail.com">arizacantilloneideriag@gmail.com</a></p>
+            <p style="opacity: 0.4; margin-top: 2rem; font-size: 12px; letter-spacing: 1px;">© 2026 ARKA IAG · TODOS LOS
+                DERECHOS RESERVADOS</p>
+        </footer>
+    </div>
+
+    <script>
+        const SECTOR_QUESTIONS = {
+            SALUD: [
+                { id: 'gestion_citas', label: '¿Cómo gestionan las citas?', type: 'select', options: ['Manual', 'Software', 'No aplica'] },
+                { id: 'gestion_autorizaciones', label: '¿Cómo gestionan autorizaciones?', type: 'select', options: ['Manual', 'Software', 'No aplica'] },
+                { id: 'historias_clinicas', label: '¿Las historias clínicas son digitales?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'demoras_facturacion', label: '¿Demoras frecuentes en facturación?', type: 'select', options: ['Sí', 'A veces', 'No'] }
+            ],
+            JURÍDICO: [
+                { id: 'gestion_expedientes', label: '¿Cómo gestionan expedientes?', type: 'select', options: ['Manual', 'Software', 'Mixto'] },
+                { id: 'seguimiento_terminos', label: '¿Seguimiento de términos automatizado?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'tareas_redaccion', label: '¿Tareas repetitivas en redacción?', type: 'select', options: ['Muchas', 'Algunas', 'Pocas'] },
+                { id: 'facturacion_honorarios', label: '¿Cómo gestionan honorarios?', type: 'select', options: ['Manual', 'Software', 'Mixto'] }
+            ],
+            EDUCACIÓN: [
+                { id: 'gestion_matriculas', label: '¿Cómo gestionan matrículas?', type: 'select', options: ['Manual', 'Software', 'Mixto'] },
+                { id: 'comunicacion_padres', label: '¿Comunicación con padres automatizada?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'seguimiento_academico', label: '¿Seguimiento académico automatizado?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'cobro_pensiones', label: '¿Cómo gestionan cobro de pensiones?', type: 'select', options: ['Manual', 'Software', 'Mixto'] }
+            ],
+            HOTELERO: [
+                { id: 'gestion_reservas', label: '¿Cómo gestionan reservas?', type: 'select', options: ['Manual', 'Software', 'OTA/Plataforma'] },
+                { id: 'check_in', label: '¿El check-in es digital?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'comunicacion_huesped', label: '¿Comunicación con huéspedes automatizada?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'gestion_inventario', label: '¿Cómo gestionan inventario?', type: 'select', options: ['Manual', 'Software', 'No gestionan'] }
+            ],
+            INMOBILIARIO: [
+                { id: 'gestion_propiedades', label: '¿Cómo gestionan portafolio?', type: 'select', options: ['Excel', 'CRM', 'Software especializado'] },
+                { id: 'seguimiento_prospectos', label: '¿Seguimiento de prospectos automatizado?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'gestion_contratos', label: '¿Cómo gestionan contratos?', type: 'select', options: ['Manual', 'Software', 'Mixto'] },
+                { id: 'reportes_propietarios', label: '¿Reportes a propietarios automatizados?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] }
+            ],
+            RESTAURANTE: [
+                { id: 'gestion_pedidos', label: '¿Cómo gestionan pedidos?', type: 'select', options: ['Manual', 'Software POS', 'Plataforma delivery'] },
+                { id: 'control_inventario', label: '¿Control de inventario automatizado?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'reservas_mesas', label: '¿Gestionan reservas de mesas?', type: 'select', options: ['Sí con software', 'Sí manual', 'No aplica'] },
+                { id: 'fidelizacion', label: '¿Tienen programa de fidelización?', type: 'select', options: ['Sí', 'En proceso', 'No'] }
+            ],
+            COMERCIO: [
+                { id: 'gestion_inventario', label: '¿Cómo gestionan inventario?', type: 'select', options: ['Manual', 'Software', 'ERP'] },
+                { id: 'canal_ventas', label: '¿Canal principal de ventas?', type: 'select', options: ['Tienda física', 'E-commerce propio', 'Marketplaces', 'Mixto'] },
+                { id: 'gestion_envios', label: '¿Gestión de envíos automatizada?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'postventa', label: '¿Proceso postventa automatizado?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] }
+            ],
+            'SERVICIOS PROFESIONALES': [
+                { id: 'gestion_proyectos', label: '¿Cómo gestionan proyectos/casos?', type: 'select', options: ['Manual', 'Software PM', 'Mixto'] },
+                { id: 'facturacion_horas', label: '¿Facturación por horas automatizada?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'seguimiento_clientes', label: '¿Seguimiento de clientes automatizado?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'propuestas', label: '¿Generación de propuestas automatizada?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] }
+            ],
+            TECNOLOGÍA: [
+                { id: 'gestion_tickets', label: '¿Cómo gestionan tickets/soporte?', type: 'select', options: ['Manual', 'Software helpdesk', 'No aplica'] },
+                { id: 'onboarding_clientes', label: '¿Onboarding de clientes automatizado?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'facturacion_recurrente', label: '¿Facturación recurrente automatizada?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'monitoreo', label: '¿Monitoreo automatizado de sistemas?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] }
+            ],
+            MANUFACTURA: [
+                { id: 'control_produccion', label: '¿Cómo controlan la producción?', type: 'select', options: ['Manual', 'Software MES', 'ERP'] },
+                { id: 'gestion_calidad', label: '¿Control de calidad documentado?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'gestion_proveedores', label: '¿Gestión de proveedores automatizada?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] },
+                { id: 'trazabilidad', label: '¿Existe trazabilidad del producto?', type: 'select', options: ['Sí', 'Parcialmente', 'No'] }
+            ],
+            OTRO: [
+                { id: 'proceso_principal', label: 'Describe tu proceso principal', type: 'text' },
+                { id: 'mayor_repetitividad', label: '¿Qué tarea consume más tiempo?', type: 'text' },
+                { id: 'herramienta_central', label: '¿Herramienta central de tu operación?', type: 'text' },
+                { id: 'digitalizacion', label: '¿Qué tan digitalizado está tu negocio?', type: 'select', options: ['Nada', 'Poco', 'Medio', 'Bastante'] }
+            ]
+        };
+
+        let currentStep = 1;
+        const totalSteps = 6;
+        const WEBHOOK_URL = 'https://arkaiag-n8n-n8n.9ublze.easypanel.host/webhook/arka-bce-intake';
+
+        // DOM Elements
+        const form = document.getElementById('arkaForm');
+        const nextBtn = document.getElementById('btnNext');
+        const prevBtn = document.getElementById('btnPrev');
+        const progressFill = document.getElementById('progressFill');
+        const stepLabel = document.getElementById('stepLabel');
+        const percentLabel = document.getElementById('percentLabel');
+        const dots = document.querySelectorAll('.step-dot');
+        const formWrapper = document.getElementById('formWrapper');
+        const loadingView = document.getElementById('loading-view');
+        const successView = document.getElementById('success-view');
+
+        // URL Code Parsing
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        if (code) {
+            document.getElementById('invite_code').value = code;
+            document.getElementById('inviteGroup').style.display = 'none';
+        }
+
+        // Tech Background Init
+        const techBg = document.getElementById('techBg');
+        for (let i = 0; i < 20; i++) {
+            const line = document.createElement('div');
+            line.className = 'circuit-line';
+            line.style.top = Math.random() * 100 + '%';
+            line.style.left = Math.random() * 100 + '%';
+            line.style.width = (60 + Math.random() * 200) + 'px';
+            line.style.animationDelay = (Math.random() * 5) + 's';
+            techBg.appendChild(line);
+
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDelay = (Math.random() * 10) + 's';
+            techBg.appendChild(p);
+        }
+
+        // Navigation Controllers
+        nextBtn.addEventListener('click', () => {
+            if (validateStep(currentStep)) {
+                if (currentStep < totalSteps) {
+                    if (currentStep === 5) renderStep6();
+                    currentStep++;
+                    updateUI();
+                } else {
+                    submitForm();
+                }
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                updateUI();
+            }
+        });
+
+        function updateUI() {
+            // Steps visibility
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.classList.remove('active');
+                if (parseInt(step.dataset.step) === currentStep) step.classList.add('active');
+            });
+
+            // Progress Bar (V2.1 - 8px height controlled by CSS)
+            const percent = ((currentStep / totalSteps) * 100).toFixed(0);
+            progressFill.style.width = percent + '%';
+            stepLabel.innerText = `PASO ${currentStep} DE ${totalSteps}`;
+            percentLabel.innerText = `${percent}% COMPLETADO`;
+
+            // Indicators
+            dots.forEach(dot => {
+                const s = parseInt(dot.dataset.step);
+                dot.classList.remove('active', 'completed');
+                if (s === currentStep) dot.classList.add('active');
+                if (s < currentStep) dot.classList.add('completed');
+            });
+
+            // Buttons Text
+            prevBtn.style.display = currentStep === 1 ? 'none' : 'flex';
+            nextBtn.innerText = currentStep === totalSteps ? 'Enviar Diagnóstico →' : 'Siguiente Correo →';
+            if (currentStep === totalSteps) nextBtn.innerHTML = 'Finalizar e Iniciar Diagnóstico ⚡';
+            else nextBtn.innerHTML = 'Continuar →';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function validateStep(s) {
+            const stepGroup = document.querySelector(`.form-step[data-step="${s}"]`);
+            const requiredFields = stepGroup.querySelectorAll('[required]');
+            let valid = true;
+
+            requiredFields.forEach(field => {
+                const group = field.closest('.form-group') || field.parentElement;
+                if (!field.value.trim()) {
+                    group.classList.add('invalid');
+                    valid = false;
+                } else {
+                    group.classList.remove('invalid');
+                }
+            });
+
+            return valid;
+        }
+
+        function renderStep6() {
+            const sector = document.getElementById('sector').value;
+            const container = document.getElementById('sectorContainer');
+            const desc = document.getElementById('sectorDesc');
+            container.innerHTML = '';
+
+            desc.innerText = `Preguntas de profundización para el sector ${sector}.`;
+
+            const questions = SECTOR_QUESTIONS[sector] || SECTOR_QUESTIONS['OTRO'];
+
+            questions.forEach(q => {
+                const div = document.createElement('div');
+                div.className = 'form-group';
+
+                const label = document.createElement('label');
+                label.innerText = q.label + ' *';
+                label.style.fontSize = '17px';
+                label.style.fontWeight = '600';
+                div.appendChild(label);
+
+                if (q.type === 'select') {
+                    const select = document.createElement('select');
+                    select.name = `sectoral_${q.id}`;
+                    select.required = true;
+                    // Force compatibility styles inline
+                    select.style.backgroundColor = '#0d1f3c';
+                    select.style.color = '#f1f5f9';
+                    select.style.fontSize = '16px';
+
+                    select.innerHTML = '<option value="">Seleccionar...</option>';
+                    q.options.forEach(opt => {
+                        const o = document.createElement('option');
+                        o.value = opt;
+                        o.innerText = opt;
+                        // Force option styles
+                        o.style.backgroundColor = '#0d1f3c';
+                        o.style.color = '#f1f5f9';
+                        select.appendChild(o);
+                    });
+                    div.appendChild(select);
+                } else {
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.name = `sectoral_${q.id}`;
+                    input.required = true;
+                    input.style.backgroundColor = '#0d1f3c';
+                    input.style.color = '#f1f5f9';
+                    div.appendChild(input);
+                }
+
+                const hint = document.createElement('span');
+                hint.className = 'error-hint';
+                hint.innerText = 'Campo requerido.';
+                div.appendChild(hint);
+
+                container.appendChild(div);
+            });
+        }
+
+        // Event listener for live cleanup
+        form.addEventListener('input', (e) => {
+            if (e.target.required && e.target.value.trim()) {
+                e.target.closest('.form-group')?.classList.remove('invalid');
+            }
+            if (e.target.tagName === 'TEXTAREA') {
+                const counter = document.getElementById(`char_${e.target.id}`);
+                if (counter) counter.innerText = `${e.target.value.length}/${e.target.maxLength}`;
+            }
+        });
+
+        // Submit to n8n Webhook
+        async function submitForm() {
+            const formData = new FormData(form);
+            const payload = { sectoral_questions: {} };
+
+            formData.forEach((value, key) => {
+                if (key.startsWith('sectoral_')) {
+                    payload.sectoral_questions[key.replace('sectoral_', '')] = value;
+                } else if (key === 'tools') {
+                    if (!payload.tools) payload.tools = [];
+                    payload.tools.push(value);
+                } else {
+                    payload[key] = value;
+                }
+            });
+
+            // Switch to Loading UI
+            form.style.display = 'none';
+            document.querySelector('.form-actions').style.display = 'none';
+            loadingView.style.display = 'block';
+
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok || response.status === 202) {
+                    const resData = await response.json();
+                    loadingView.style.display = 'none';
+                    successView.style.display = 'block';
+                    document.getElementById('diagResultID').innerText = resData.diagnostic_id || 'PROCESANDO-V2';
+                } else {
+                    throw new Error(response.status === 403 ? "Código de acceso inválido o ya utilizado" : `Fallo del servidor: ${response.status}`);
+                }
+            } catch (err) {
+                loadingView.style.display = 'none';
+                form.style.display = 'block';
+                document.querySelector('.form-actions').style.display = 'flex';
+                const errDiv = document.getElementById('submitError');
+                errDiv.innerText = `⚠️ Error: ${err.message}. Intenta de nuevo o contacta a soporte.`;
+                errDiv.style.display = 'block';
+            }
+        }
+
+        // Initialize UI
+        updateUI();
+    </script>
+</body>
+
+</html>
